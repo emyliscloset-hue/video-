@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" />
+<script src="gsap.min.js"></script>
+<script src="studio.js"></script>
+<style>
+  :root { --cream:#F4EEE3; --ink:#1E2621; --sage:#5F7F57; --muted:#8a857a; --dim:#b9b1a2; --night:#241c16; --umber:#4a3a2c; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1920px; height:1080px; overflow:hidden; background:#000; }
+  #root { position:relative; width:1920px; height:1080px; overflow:hidden; background:var(--cream); font-family:'Inter',sans-serif; color:var(--ink); }
+  .abs { position:absolute; }
+  .full { left:0; top:0; width:1920px; height:1080px; }
+  #camW { left:0; top:0; width:1920px; height:1080px; overflow:hidden; background:var(--cream); }
+  #camI { position:absolute; left:0; top:0; width:1920px; height:1080px; transform-origin:0 0; }
+  #cam { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
+  #tint { background:radial-gradient(ellipse at 50% 45%, rgba(255,226,180,0) 35%, rgba(40,24,10,.75) 100%); opacity:0; }
+  #shade { background:linear-gradient(to top, rgba(0,0,0,.58) 0%, rgba(0,0,0,.25) 28%, rgba(0,0,0,0) 50%); opacity:0; }
+  /* ênfase */
+  .emph { position:absolute; left:120px; right:120px; bottom:110px; text-align:center; color:#fff; text-shadow:0 4px 34px rgba(0,0,0,.5); display:none; }
+  .emph .small { font:500 44px/1.2 Inter; letter-spacing:-.4px; margin-bottom:6px; }
+  .emph .big { font-family:'Instrument Serif'; font-style:italic; font-weight:400; line-height:.98; letter-spacing:-.02em; }
+  .w { display:inline-block; will-change:transform,opacity,filter; }
+  /* abertura */
+  #veil { background:linear-gradient(90deg, rgba(244,238,227,1) 0%, rgba(244,238,227,.93) 36%, rgba(244,238,227,0) 60%); opacity:0; }
+  #open { left:130px; top:300px; color:var(--ink); display:none; }
+  .kick { font:600 30px Inter; letter-spacing:3px; color:var(--sage); text-transform:uppercase; }
+  #otitle { font:italic 400 250px/.9 'Instrument Serif'; letter-spacing:-4px; margin:22px 0 14px; white-space:nowrap; }
+  #osub { font:500 46px Inter; letter-spacing:-.5px; }
+  #osub em { font:italic 400 66px 'Instrument Serif'; color:var(--sage); }
+  /* versículo */
+  .panel { position:absolute; left:840px; width:990px; top:0; height:1080px; display:none; flex-direction:column; justify-content:center; }
+  .ref { display:flex; align-items:center; gap:14px; font:600 28px Inter; color:var(--sage); letter-spacing:2px; text-transform:uppercase; }
+  .ref:before { content:""; width:46px; height:3px; background:var(--sage); }
+  .vtitle { font:italic 400 96px/1 'Instrument Serif'; color:var(--ink); margin:20px 0 34px; white-space:nowrap; }
+  .page { position:relative; }
+  .vline { font-family:'Instrument Serif'; color:var(--dim); margin-bottom:16px; }
+  .vline .t { background-image:linear-gradient(transparent 64%, rgba(95,127,87,.30) 64%); background-repeat:no-repeat; background-size:0% 100%; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+  .vnum { font:600 22px Inter; color:var(--sage); vertical-align:super; margin-right:8px; }
+  #v2text { font:italic 400 92px/1.12 'Instrument Serif'; color:var(--ink); }
+  #v2text .t { background-image:linear-gradient(transparent 66%, rgba(95,127,87,.30) 66%); background-repeat:no-repeat; background-size:0% 100%; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+  /* palco com recorte */
+  .stage { display:none; }
+  .stage .bg { background:radial-gradient(ellipse at 50% 62%, var(--umber) 0%, var(--night) 72%); }
+  .stitle { position:absolute; left:0; right:0; top:150px; text-align:center; color:#fff; font:500 48px/1.1 Inter; }
+  .stitle i { display:block; font:italic 400 120px/1.05 'Instrument Serif'; }
+  .card { position:absolute; width:290px; height:380px; border-radius:26px; padding:28px; background:var(--cream); color:var(--ink); box-shadow:0 30px 60px rgba(0,0,0,.38); display:flex; flex-direction:column; }
+  .card b { font:italic 400 52px/1 'Instrument Serif'; }
+  .card span { font:600 18px Inter; letter-spacing:2px; color:var(--muted); margin-top:10px; text-transform:uppercase; }
+  .card svg { margin-top:auto; }
+  /* oração, amém, final */
+  #pray { left:110px; top:90px; color:#fff; font:italic 400 64px 'Instrument Serif'; text-shadow:0 3px 24px rgba(0,0,0,.5); opacity:0; }
+  #amen { left:0; right:0; bottom:120px; text-align:center; color:#fff; font:italic 400 220px/1 'Instrument Serif'; text-shadow:0 4px 40px rgba(0,0,0,.5); opacity:0; }
+  #outro { left:0; right:0; bottom:96px; display:none; justify-content:center; gap:28px; }
+  .pill { display:flex; align-items:center; gap:18px; padding:22px 36px 22px 26px; border-radius:999px; background:var(--cream); color:var(--ink); font:600 38px Inter; box-shadow:0 20px 50px rgba(0,0,0,.35); }
+  .pill.on { background:var(--sage); color:#fff; }
+  #ask { left:0; right:0; bottom:236px; text-align:center; color:#fff; font:italic 400 76px 'Instrument Serif'; text-shadow:0 4px 30px rgba(0,0,0,.5); opacity:0; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="378.2" data-width="1920" data-height="1080">
+  <div id="camW" class="abs"><div id="camI">
+    <video id="cam" class="clip" src="media/cam.mp4" muted playsinline data-start="0" data-duration="378.2" data-media-start="0"></video>
+  </div></div>
+  <div id="tint" class="abs full"></div>
+  <div id="veil" class="abs full"></div>
+  <div id="open" class="abs">
+    <div class="kick" id="okick">Hoje no canal</div>
+    <div id="otitle"></div>
+    <div id="osub">e o que é <em>descansar no Senhor</em></div>
+  </div>
+
+  <div class="panel" id="p1">
+    <div class="ref" id="p1ref">Salmo 23 · 1–3</div>
+    <div class="vtitle">O Senhor é o meu pastor</div>
+    <div class="page" id="pg1"></div>
+    <div class="page" id="pg2" style="position:absolute;left:0;right:0"></div>
+  </div>
+  <div class="panel" id="p2">
+    <div class="ref">Salmo 23 · 2</div>
+    <div id="v2text" style="margin-top:30px"><span class="t">Em verdes pastagens me faz repousar e me conduz a águas tranquilas.</span></div>
+  </div>
+
+  <div class="stage abs full" id="s1">
+    <div class="bg abs full"></div>
+    <div class="stitle">Deus pode falar <i>através de…</i></div>
+    <div class="cards"></div>
+  </div>
+  <div class="stage abs full" id="s2">
+    <div class="bg abs full"></div>
+    <div class="stitle">Precisa de vida hoje? <i>leia…</i></div>
+    <div class="cards"></div>
+  </div>
+
+  <div id="shade" class="abs full"></div>
+  <div id="emphs"></div>
+  <div id="pray" class="abs">um momento de oração</div>
+  <div id="amen" class="abs">Amém</div>
+  <div id="ask" class="abs">Que tema você quer ouvir?</div>
+  <div id="outro" class="abs">
+    <div class="pill" id="like"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v11H3V10z"/><path d="M7 10l4-8c1.7 0 3 1.3 3 3v3h5.5c1.2 0 2.1 1.1 1.9 2.3l-1.4 8c-.2 1-1 1.7-2 1.7H7"/></svg>Deixe o like</div>
+    <div class="pill on" id="sub"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>Inscreva-se</div>
+    <div class="pill" id="com"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg>Comente</div>
+  </div>
+</div>
+<script>
+const T = /*DATA*/;
+const S = STUDIO, $ = (q, el) => (el || document).querySelector(q);
+const seg = S.seg, mix = S.mix, clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const inout = (t, a, b, din, dout, ei, eo) => seg(t, a, din || .7, ei || 'power3.out') * (1 - seg(t, b - (dout || .6), dout || .6, eo || 'power2.inOut'));
+
+/* ---------- monta o DOM uma vez ---------- */
+const splitWords = (txt) => txt.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
+const emphEls = T.emph.map(([a, b, small, big, size]) => {
+  const d = document.createElement('div'); d.className = 'emph';
+  d.innerHTML = (small ? `<div class="small">${splitWords(small)}</div>` : '') + `<div class="big" style="font-size:${size}px">${splitWords(big)}</div>`;
+  $('#emphs').appendChild(d);
+  return { a, b, el: d, sw: [...d.querySelectorAll('.small .w')], bw: [...d.querySelectorAll('.big .w')] };
+});
+const otitle = $('#otitle'); otitle.innerHTML = [...'Salmo 23'].map(c => `<span class="w">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+const oLetters = [...otitle.children];
+
+const VERSES = [
+  'O Senhor é o meu pastor; de nada terei falta.',
+  'Em verdes pastagens me faz repousar e me conduz a águas tranquilas;',
+  'restaura-me o vigor. Guia-me nas veredas da justiça por amor do seu nome.',
+  'Mesmo quando eu andar por um vale de trevas e morte, não temerei perigo algum, pois tu estás comigo; a tua vara e o teu cajado me protegem.',
+  'Preparas um banquete para mim à vista dos meus inimigos. Tu me honras, ungindo a minha cabeça com óleo e fazendo transbordar o meu cálice.',
+  'Sei que a bondade e a fidelidade me acompanharão todos os dias da minha vida, e voltarei à casa do Senhor enquanto eu viver.'
+];
+const vLines = VERSES.map((v, i) => {
+  const d = document.createElement('div'); d.className = 'vline';
+  d.style.fontSize = i < 3 ? '54px' : '47px'; d.style.lineHeight = '1.28';
+  d.innerHTML = `<span class="vnum">${i + 1}</span><span class="t">${v}</span>`;
+  $(i < 3 ? '#pg1' : '#pg2').appendChild(d); return { el: d, t: d.querySelector('.t') };
+});
+const ICON = (p) => `<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#5F7F57" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const IC = {
+  people: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+  voice: '<path d="M3 12h2M7 8v8M11 5v14M15 8v8M19 10v4M21 12h0"/>',
+  heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 7h6"/>'
+};
+// posições: [x, y, rot]
+const SLOTS = [[155, 420, -4], [485, 400, 2], [815, 430, -2], [1145, 400, 3], [1475, 420, -3]];
+const SLOTS2 = SLOTS;
+function buildCards(sel, items, slots) {
+  return items.map(([name, tag, ic], i) => {
+    const c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = `<b>${name}</b><span>${tag}</span>${ICON(IC[ic])}`;
+    $(sel + ' .cards').appendChild(c); return { el: c, slot: slots[i] };
+  });
+}
+const cards1 = buildCards('#s1', [['pessoas', '01', 'people'], ['situações', '02', 'compass'], ['sonhos', '03', 'moon'], ['voz audível', '04', 'voice'], ['consciência', '05', 'heart']], SLOTS);
+const cards2 = buildCards('#s2', [['Salmo 23', 'Salmos', 'book'], ['Salmo 91', 'Salmos', 'book'], ['Salmo 1', 'Salmos', 'book'], ['Mateus', 'Evangelho', 'book'], ['Romanos', 'Cartas', 'book']], SLOTS2);
+
+const camW = $('#camW'), camI = $('#camI');
+const show = (el, on, disp) => { el.style.display = on ? (disp || 'block') : 'none'; };
+
+/* ---------- desenha o frame inteiro a partir de t ---------- */
+function render(t) {
+  // ----- câmera: cheia, deslocada (abertura), card (versículo), zoom (sonho/oração)
+  const [oA, oB] = T.open;
+  const pOpen = inout(t, oA, oB, .9, .8, 'power3.inOut', 'power3.inOut');
+  const v1 = T.verse1, v2 = T.verse2;
+  const pV1 = inout(t, v1.in, v1.out + .8, .9, .8, 'power3.inOut', 'power3.inOut');
+  const pV2 = inout(t, v2.in, v2.out + .8, .9, .8, 'power3.inOut', 'power3.inOut');
+  const pCard = Math.max(pV1, pV2);
+  const [dA, dB] = T.dream, [prA, prB] = T.prayer;
+  const pDream = inout(t, dA, dB, 2.5, 2, 'sine.inOut', 'sine.inOut');
+  const pPray = inout(t, prA, prB + 1, 3, 2.5, 'sine.inOut', 'sine.inOut');
+  const zoomD = 1 + .10 * pDream * clamp((t - dA) / (dB - dA), 0, 1) + .06 * pPray * clamp((t - prA) / (prB - prA), 0, 1);
+
+  // rect do card
+  const L = mix(0, 110, pCard), Tp = mix(0, 150, pCard), W = mix(1920, 640, pCard), H = mix(1080, 780, pCard);
+  camW.style.left = L + 'px'; camW.style.top = Tp + 'px'; camW.style.width = W + 'px'; camW.style.height = H + 'px';
+  camW.style.borderRadius = (36 * pCard) + 'px';
+  camW.style.boxShadow = pCard > 0 ? `0 30px 80px rgba(60,50,30,${.28 * pCard}), 0 0 0 ${6 * pCard}px #fff` : 'none';
+  // dentro do card: escala e enquadra o rosto; na abertura: desloca para a direita
+  const sc = mix(1, .9, pCard) * zoomD * (1 + .03 * pCard * Math.sin(t * .15));
+  const fx = 960, fy = 430; // centro aproximado do rosto
+  const tx = mix(0, 320 - fx * .9, pCard) + 380 * pOpen - (zoomD - 1) * fx;
+  const ty = mix(0, 380 - fy * .9, pCard) - (zoomD - 1) * fy;
+  camI.style.transform = `translate(${tx}px, ${ty}px) scale(${sc})`;
+  $('#tint').style.opacity = .55 * pDream + .7 * pPray;
+
+  // ----- abertura
+  $('#veil').style.opacity = pOpen;
+  show($('#open'), pOpen > 0);
+  if (pOpen > 0) {
+    const out = 1 - seg(t, oB - .8, .6, 'power2.in');
+    const k = seg(t, oA + .3, .7) * out; $('#okick').style.opacity = k; $('#okick').style.transform = `translateY(${(1 - k) * 20}px)`;
+    oLetters.forEach((s, i) => { const p = seg(t, T.open[2] + i * .05, .8, 'expo.out') * out; s.style.opacity = p; s.style.transform = `translateY(${(1 - p) * 70}px)`; s.style.filter = `blur(${(1 - p) * 10}px)`; });
+    const sp = seg(t, T.open[3], .8) * out; $('#osub').style.opacity = sp; $('#osub').style.transform = `translateY(${(1 - sp) * 24}px)`;
+  }
+
+  // ----- versículos
+  show($('#p1'), pV1 > 0, 'flex');
+  if (pV1 > 0) {
+    const pin = seg(t, v1.in + .4, .8) * (1 - seg(t, v1.out, .6, 'power2.in'));
+    $('#p1').style.opacity = pin; $('#p1').style.transform = `translateX(${(1 - pin) * 40}px)`;
+    const pg = seg(t, v1.page2, .7, 'power2.inOut');
+    $('#pg1').style.opacity = 1 - pg; $('#pg1').style.transform = `translateY(${-30 * pg}px)`;
+    $('#pg2').style.opacity = pg; $('#pg2').style.transform = `translateY(${30 * (1 - pg)}px)`;
+    $('#pg2').style.top = $('#pg1').offsetTop + 'px';
+    $('#p1ref').textContent = pg < .5 ? 'Salmo 23 · 1–3' : 'Salmo 23 · 4–6';
+    v1.lines.forEach(([a, b], i) => {
+      const on = seg(t, a - .15, .35, 'power2.out') * (1 - .55 * seg(t, b, .5));
+      const c = Math.round(mix(185, 30, on)), g = Math.round(mix(177, 38, on)), bl = Math.round(mix(162, 33, on));
+      vLines[i].el.style.color = `rgb(${c},${g},${bl})`;
+      vLines[i].t.style.backgroundSize = (100 * clamp((t - a) / (b - a), 0, 1)) + '% 100%';
+    });
+  }
+  show($('#p2'), pV2 > 0, 'flex');
+  if (pV2 > 0) {
+    const pin = seg(t, v2.in + .4, .8) * (1 - seg(t, v2.out, .6, 'power2.in'));
+    $('#p2').style.opacity = pin; $('#p2').style.transform = `translateX(${(1 - pin) * 40}px)`;
+    $('#v2text .t').style.backgroundSize = (100 * seg(t, v2.hl[0], v2.hl[1] - v2.hl[0], 'sine.inOut')) + '% 100%';
+  }
+
+  // ----- palcos com recorte
+  stage('#s1', T.stage1, cards1, t);
+  stage('#s2', T.stage2, cards2, t);
+
+  // ----- ênfases
+  let shade = 0;
+  emphEls.forEach(e => {
+    const on = t >= e.a - .05 && t <= e.b + .05; show(e.el, on);
+    if (!on) return;
+    const out = 1 - seg(t, e.b - .45, .45, 'power2.in');
+    e.sw.forEach((w, i) => { const p = seg(t, e.a + i * .05, .5) * out; w.style.opacity = p; w.style.transform = `translateY(${(1 - p) * 18}px)`; });
+    const d0 = e.a + .18 + e.sw.length * .03;
+    e.bw.forEach((w, i) => { const p = seg(t, d0 + i * .09, .75, 'expo.out') * out; w.style.opacity = p; w.style.transform = `translateY(${(1 - p) * 46}px)`; w.style.filter = `blur(${(1 - p) * 9}px)`; });
+    shade = Math.max(shade, seg(t, e.a - .05, .4) * out);
+  });
+  // ----- oração / amém / final
+  const pr = inout(t, prA + 3.5, prA + 9, 1.2, 1.2, 'sine.out', 'sine.inOut'); $('#pray').style.opacity = pr;
+  const [aA, aB] = T.amen; const am = inout(t, aA, aB, 1.0, .8, 'sine.out');
+  $('#amen').style.opacity = am; $('#amen').style.transform = `translateY(${(1 - seg(t, aA, 1.2)) * 30}px)`; $('#amen').style.filter = `blur(${(1 - seg(t, aA, 1.2)) * 8}px)`;
+  const [uA, uB, uAsk] = T.outro; show($('#outro'), t >= uA, 'flex');
+  ['#like', '#sub', '#com'].forEach((id, i) => { const p = seg(t, uA + .15 + i * .35, .7, 'back.out(1.6)') * (1 - seg(t, uB - .7, .6)); const el = $(id); el.style.opacity = clamp(p, 0, 1); el.style.transform = `translateY(${(1 - p) * 60}px) scale(${.9 + .1 * p})`; });
+  const ak = inout(t, uAsk - .3, uB, .8, .6); $('#ask').style.opacity = ak; $('#ask').style.transform = `translateY(${(1 - ak) * 20}px)`;
+  shade = Math.max(shade, am, t >= uA ? seg(t, uA, .6) * (1 - seg(t, uB - .7, .6)) : 0);
+  $('#shade').style.opacity = shade;
+}
+
+function stage(sel, st, cards, t) {
+  const el = $(sel), [cA, cD] = st.clip;
+  const on = t >= cA && t <= cA + cD; show(el, on);
+  if (!on) return;
+  const bgp = seg(t, st.in, .55, 'power2.inOut') * (1 - seg(t, st.out + .45, .5, 'power2.inOut'));
+  const sh = seg(t, st.in + .45, .9, 'power3.inOut') * (1 - seg(t, st.out, .6, 'power3.inOut'));
+  el.querySelector('.bg').style.opacity = bgp;
+  const drift = 1 + .04 * clamp((t - st.in) / (st.out - st.in), 0, 1);
+  const tt = seg(t, st.in + .8, .7) * (1 - seg(t, st.out - .2, .5, 'power2.in'));
+  const ti = el.querySelector('.stitle'); ti.style.opacity = tt; ti.style.transform = `translateY(${(1 - tt) * 24}px)`;
+  cards.forEach((c, i) => {
+    const a = st.items[i];
+    const p = seg(t, a - .1, .8, 'back.out(1.3)') * (1 - seg(t, st.out - .1, .5, 'power2.in'));
+    const [x, y, r] = c.slot;
+    // nasce atrás de você (centro, pequeno) e voa até o lugar
+    const cx = 815, cy = 560;
+    const px = mix(cx, x, p), py = mix(cy, y, p), s = mix(.35, 1, p);
+    const float = Math.sin(t * .9 + i * 1.7) * 6;
+    c.el.style.opacity = clamp(p * 1.6, 0, 1);
+    c.el.style.transform = `translate(${px}px, ${py + float}px) rotate(${mix(0, r, p)}deg) scale(${s})`;
+    c.el.style.left = '0px'; c.el.style.top = '0px';
+  });
+}
+
+window.__timelines = window.__timelines || {};
+S.play(render, { loop: false });
+</script>
+</body>
+</html>

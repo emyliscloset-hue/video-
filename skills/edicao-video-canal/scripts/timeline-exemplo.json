@@ -1,0 +1,216 @@
+{
+ "D": 378.2,
+ "emph": [
+  [
+   1.9,
+   5.6,
+   "Oi, gente! Sejam",
+   "bem-vindos",
+   170
+  ],
+  [
+   17.9,
+   21.8,
+   "eu tenho um",
+   "testemunho pra contar",
+   140
+  ],
+  [
+   55.4,
+   60.8,
+   "um pouquinho do",
+   "Salmo 91",
+   170
+  ],
+  [
+   73.4,
+   79.0,
+   "no vale da sombra da morte,",
+   "tu estás comigo",
+   150
+  ],
+  [
+   85.4,
+   93.6,
+   "ele nunca disse que não teríamos",
+   "aflições",
+   170
+  ],
+  [
+   94.2,
+   101.0,
+   "mas deixou o Espírito Santo,",
+   "o Consolador",
+   160
+  ],
+  [
+   112.6,
+   117.2,
+   "Espírito Santo,",
+   "tu és bem-vindo aqui",
+   140
+  ],
+  [
+   159.0,
+   164.2,
+   "Deus me deu",
+   "um sonho",
+   170
+  ],
+  [
+   168.3,
+   173.6,
+   "um jardim",
+   "muito verde",
+   160
+  ],
+  [
+   179.8,
+   186.0,
+   "águas",
+   "transparentes e calmas",
+   130
+  ],
+  [
+   191.8,
+   198.0,
+   "“Meu filho, não temas,",
+   "eu estou contigo”",
+   140
+  ],
+  [
+   245.0,
+   251.2,
+   "lembre-se:",
+   "o Senhor está cuidando de você",
+   104
+  ],
+  [
+   258.0,
+   261.8,
+   "se for possível,",
+   "leia o Salmo 23 hoje",
+   130
+  ],
+  [
+   262.0,
+   266.6,
+   "",
+   "“Fala comigo, Senhor”",
+   140
+  ],
+  [
+   283.2,
+   287.6,
+   "",
+   "Deus me resgatou",
+   160
+  ],
+  [
+   303.2,
+   308.2,
+   "lembre-se:",
+   "Deus cuida de você",
+   150
+  ],
+  [
+   322.0,
+   325.4,
+   "tenho certeza que",
+   "Deus vai falar com você",
+   124
+  ]
+ ],
+ "open": [
+  7.4,
+  16.3,
+  10.2,
+  13.4
+ ],
+ "verse1": {
+  "in": 22.0,
+  "out": 54.7,
+  "page2": 32.8,
+  "lines": [
+   [
+    23.0,
+    25.3
+   ],
+   [
+    25.38,
+    29.0
+   ],
+   [
+    29.04,
+    32.9
+   ],
+   [
+    33.0,
+    39.9
+   ],
+   [
+    40.0,
+    47.0
+   ],
+   [
+    47.1,
+    54.2
+   ]
+  ]
+ },
+ "verse2": {
+  "in": 128.4,
+  "out": 146.0,
+  "hl": [
+   130.5,
+   135.5
+  ]
+ },
+ "dream": [
+  146.0,
+  199.0
+ ],
+ "stage1": {
+  "clip": [
+   202.5,
+   18.5
+  ],
+  "in": 207.3,
+  "out": 220.0,
+  "items": [
+   208.4,
+   209.9,
+   211.8,
+   215.9,
+   217.7
+  ]
+ },
+ "stage2": {
+  "clip": [
+   311.0,
+   11.0
+  ],
+  "in": 313.3,
+  "out": 321.0,
+  "items": [
+   314.4,
+   315.7,
+   316.8,
+   317.7,
+   318.7
+  ]
+ },
+ "prayer": [
+  325.5,
+  361.6
+ ],
+ "amen": [
+  361.9,
+  365.6
+ ],
+ "outro": [
+  365.8,
+  378.2,
+  374.9
+ ]
+}
